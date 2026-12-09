@@ -1,0 +1,51 @@
+{
+  "name": "skilnq-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "dev:api": "tsx watch server/index.ts",
+    "setup:local": "tsx server/setup-local.ts",
+    "db:migrate": "tsx server/migrate.ts",
+    "seed:admin": "tsx server/seed-admin.ts",
+    "test:local": "tsx server/smoke-test.ts",
+    "test:password-reset": "tsx server/password-reset-test.ts",
+    "check:api": "tsc -p tsconfig.server.json",
+    "build": "tsc -b && tsc -p tsconfig.server.json && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "framer-motion": "^14.12.0",
+    "google-auth-library": "^11.3.4",
+    "gsap": "^3.15.1",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^0.468.0",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.6.1",
+    "react": "latest",
+    "react-dom": "latest",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "typescript": "latest",
+    "vite": "latest",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.23.15"
+  }
+}

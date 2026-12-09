@@ -1,0 +1,48 @@
+.project-showcase {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 30px);
+  border: 1px solid #a56ddd58;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 0%, #7334ab3d, transparent 75%), #171022;
+  box-shadow: 0 24px 60px #0005;
+}
+.project-showcase-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid #b77df455;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #33204d, #1e142d);
+}
+.project-showcase-icon, .project-showcase-step > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #af77e77d;
+  border-radius: 14px;
+  color: #e5c8ff;
+  background: #291940;
+}
+.project-showcase-preview small, .project-showcase-preview strong { display: block; }
+.project-showcase-preview small { color: #cb9fee; font-size: .62rem; letter-spacing: .1em; }
+.project-showcase-preview strong { margin-top: 5px; font-size: clamp(.88rem, 1.6vw, 1.15rem); overflow-wrap: anywhere; }
+.project-showcase-ready { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: #ddbbff; font-size: .66rem; }
+.project-showcase-ready svg { flex: none; }
+.project-showcase-workflow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; }
+.project-showcase-rail { position: absolute; top: 23px; left: 16.67%; right: 16.67%; height: 2px; background: #6f4c8c6e; }
+.project-showcase-rail i { display: block; height: 100%; background: linear-gradient(90deg, #9a4af4, #d7a5ff); transform-origin: left; }
+.project-showcase-step { position: relative; display: grid; justify-items: center; gap: 8px; color: #e0c9f4; font-size: .72rem; }
+.project-showcase.is-playing .project-showcase-rail i { animation: project-advance 1.8s .2s ease-in-out both; }
+.project-showcase.is-playing .project-showcase-step > span { animation: project-step .48s ease-out both; }
+.project-showcase-step:nth-of-type(3) > span { animation-delay: .8s !important; }
+.project-showcase-step:nth-of-type(4) > span { animation-delay: 1.6s !important; }
+.project-showcase.is-playing .project-showcase-ready { animation: project-ready .45s 1.9s ease-out both; }
+@keyframes project-advance { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes project-step { 50% { transform: translateY(-5px); box-shadow: 0 0 18px #ad62f98a; } }
+@keyframes project-ready { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 400px) { .project-showcase-ready span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .project-showcase.is-playing * { animation: none !important; } }
